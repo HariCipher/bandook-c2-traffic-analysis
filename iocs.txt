@@ -1,0 +1,8 @@
+IP:10.8.1.101
+IP:185.10.68.52
+IP:185.10.68.127
+DOMAIN:vrunabo.su
+PORT:6591
+PROTOCOL:TCP
+MALWARE:Bandook RAT
+TLD_ABUSE:.su (Soviet Union ccTLD, minimal takedown cooperation)
