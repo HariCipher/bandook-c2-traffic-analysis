@@ -24,7 +24,7 @@ delivery. Every packet in this file is malicious.
 
 ## Step 1 — Protocol Hierarchy
 
-*[Screenshot 01 — Protocol Hierarchy]*
+![Protocol Hierarchy](screenshots/01-protocol-hierarchy.png)
 
 **Finding:** TCP accounts for 99.9% of traffic. DNS is 0.1% (2 packets only).
 Zero HTTP, FTP, SMTP, or any application-layer protocol.
@@ -38,7 +38,7 @@ application activity.
 
 ## Step 2 — TCP Conversations
 
-*[Screenshot 02 — TCP Conversations]*
+![TCP Conversations](screenshots/02-tcp-conversations.png)
 
 **Finding:** Five TCP sessions, all between `10.8.1.101` and two external IPs
 — `185.10.68.52` and `185.10.68.127` — all on port 6591.
@@ -58,7 +58,7 @@ detection rules tuned to common service ports (80, 443, 22).
 
 ## Step 3 — DNS Query (vrunabo.su)
 
-*[Screenshot 03 — DNS query packet, details expanded]*
+![DNS Query](screenshots/03-dns-query-vrunabo.png)
 
 **Finding:** At `19:16:32 UTC`, infected host `10.8.1.101` sent a DNS A query
 for `vrunabo.su` to local DNS server `10.8.1.1`.
@@ -72,7 +72,7 @@ indicator of malicious activity in enterprise environments.
 
 ## Step 4 — DNS Response
 
-*[Screenshot 04 — DNS response packet, details expanded]*
+![DNS Response](screenshots/04-dns-response-resolved.png)
 
 **Finding:** DNS server responded with `vrunabo.su → 185.10.68.127`.
 
@@ -84,7 +84,7 @@ and point to new infrastructure without recompiling the malware binary.
 
 ## Step 5 — C2 #1 TCP Stream (185.10.68.52)
 
-*[Screenshot 05 — Follow TCP Stream, 185.10.68.52]*
+![C2 #1 TCP Stream](screenshots/05-c2-1-tcp-stream.png)
 
 **Finding:** Raw encoded payload — random ASCII characters with no readable
 structure. This is Bandook's proprietary C2 protocol over raw TCP.
@@ -100,7 +100,7 @@ channel for active RAT communication (command execution, data exfiltration).
 
 ## Step 6 — C2 #2 TCP Stream (185.10.68.127)
 
-*[Screenshot 06 — Follow TCP Stream, 185.10.68.127]*
+![C2 #2 TCP Stream](screenshots/06-c2-2-tcp-stream-base64.png)
 
 **Finding:** Base64-encoded payload with `&&` delimiters between command blocks.
 Pattern: `pXqIPDjvAlCc...==&&rm6NPC/oCw==`
@@ -116,7 +116,7 @@ likely used for check-ins or failover when C2 #1 was unreachable.
 
 ## Step 7 — Endpoints Summary
 
-*[Screenshot 07 — Statistics → Endpoints → IPv4]*
+![Endpoints Summary](screenshots/07-endpoints-ipv4.png)
 
 All four actors in this infection:
 
@@ -131,9 +131,9 @@ All four actors in this infection:
 
 ## Step 8 — Absence of Legitimate Protocols
 
-*[Screenshot 08 — http filter, zero results]*
-*[Screenshot 09 — ftp filter, zero results]*
-*[Screenshot 10 — smtp filter, zero results]*
+![Absence of Legitimate Protocols](screenshots/08-http-filter-empty.png)
+![Absence of Legitimate Protocols](screenshots/09-ftp-filter-empty.png)
+![Absence of Legitimate Protocols](screenshots/10-smtp-filter-empty.png)
 
 No HTTP, FTP, or SMTP traffic exists in this capture. This confirms the
 PCAP contains only C2 communication — no legitimate application activity
@@ -143,9 +143,9 @@ mixed in. Every packet is part of the malware's command and control channel.
 
 ## Step 9 — Attack Timeline
 
-*[Screenshot 11 — DNS filter with UTC timestamps]*
-*[Screenshot 12 — First SYN to 185.10.68.52]*
-*[Screenshot 13 — First SYN to 185.10.68.127]*
+![Attack Timeline](screenshots/11-dns-timeline-utc.png)
+![Attack Timeline](screenshots/12-first-syn-c2-1.png)
+![Attack Timeline](screenshots/13-first-syn-c2-2.png)
 
 | Time (UTC) | Event |
 |------------|-------|
