@@ -1,6 +1,6 @@
 # Bandook RAT — C2 Traffic Analysis
 
-**PCAP source:** malware-traffic-analysis.net — 2023-08-01  
+**PCAP source:** malware-traffic-analysis.net — 2023-08-01   
 **Tools:** Wireshark, tshark  
 **Malware family:** Bandook RAT (commercial remote access trojan)
 
